@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: mandi-connect-backend
+    env: python
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 4 -b 0.0.0.0:$PORT render_app:app
